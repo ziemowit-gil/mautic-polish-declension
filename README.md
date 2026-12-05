@@ -2,6 +2,8 @@
 
 Plugin dodaje tokeny, które wstawiają imię kontaktu (pole `firstname`) w wybranym przypadku. Działa w mailach (treść HTML, temat, wersja tekstowa) i na stronach docelowych. Cała odmiana odbywa się lokalnie w kodzie, bez zewnętrznych API.
 
+![Wynik tokenów dla przykładowych imion i przykładowy mail](docs/odmiana-tokeny.png)
+
 ## Tokeny
 
 | Token | Przypadek | Przykład |
