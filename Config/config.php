@@ -6,7 +6,7 @@ return [
     'name'        => 'Odmiana imion (polska deklinacja)',
     'description' => 'Tokeny {polish_firstname_<przypadek>} z imieniem kontaktu odmienionym przez przypadki, w mailach i na stronach docelowych. Odmiana lokalna, bez zewnętrznych API.',
     'version'     => '1.0.0',
-    'author'      => 'Fundacja FEER',
+    'author'      => 'Ziemowit Gil',
 
     'parameters' => [
         // Własne wyjątki, np. w config/local.php:

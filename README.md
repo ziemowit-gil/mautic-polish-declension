@@ -1,4 +1,4 @@
-# Odmiana imion dla Mautica 5/6
+# Odmiana imion dla Mautica 5 i 6
 
 Plugin dodaje tokeny, które wstawiają imię kontaktu (pole `firstname`) w wybranym przypadku. Działa w mailach (treść HTML, temat, wersja tekstowa) i na stronach docelowych. Cała odmiana odbywa się lokalnie w kodzie, bez zewnętrznych API.
 
@@ -6,25 +6,25 @@ Plugin dodaje tokeny, które wstawiają imię kontaktu (pole `firstname`) w wybr
 
 ## Tokeny
 
-| Token | Przypadek | Przykład |
-|---|---|---|
-| `{polish_firstname_genitive}` | dopełniacz (kogo? czego?) | dla Anny, dla Piotra |
-| `{polish_firstname_dative}` | celownik (komu? czemu?) | Annie, Piotrowi |
-| `{polish_firstname_accusative}` | biernik (kogo? co?) | widzę Annę, Piotra |
-| `{polish_firstname_instrumental}` | narzędnik (z kim? z czym?) | z Anną, z Piotrem |
-| `{polish_firstname_locative}` | miejscownik (o kim? o czym?) | o Annie, o Piotrze |
-| `{polish_firstname_vocative}` | wołacz | Anno!, Piotrze!, Kasiu! |
+| Token                             | Przypadek                    | Przykład                |
+| --------------------------------- | ---------------------------- | ----------------------- |
+| `{polish_firstname_genitive}`     | dopełniacz (kogo? czego?)    | dla Anny, dla Piotra    |
+| `{polish_firstname_dative}`       | celownik (komu? czemu?)      | Annie, Piotrowi         |
+| `{polish_firstname_accusative}`   | biernik (kogo? co?)          | widzę Annę, Piotra      |
+| `{polish_firstname_instrumental}` | narzędnik (z kim? z czym?)   | z Anną, z Piotrem       |
+| `{polish_firstname_locative}`     | miejscownik (o kim? o czym?) | o Annie, o Piotrze      |
+| `{polish_firstname_vocative}`     | wołacz                       | Anno!, Piotrze!, Kasiu! |
 
-Tokeny są widoczne w podpowiedziach edytora maili i stron. Zwykłe `{contactfield=firstname}` działa dalej. Plugin nie używa zapisu `{contactfield=firstname|…}`, bo Mautic traktuje część po `|` jako wartość domyślną.
+Tokeny są widoczne w podpowiedziach edytora maili i stron. Mautic podmienia je przy wysyłce i w podglądzie maila w przeglądarce. Na stronie docelowej imię pochodzi z kontaktu rozpoznanego przez Mautica (np. po kliknięciu linku z maila), a u anonimowego gościa token daje pusty ciąg. Zwykłe `{contactfield=firstname}` działa dalej. Plugin nie używa zapisu `{contactfield=firstname|…}`, bo Mautic traktuje część po `|` jako wartość domyślną.
 
-Przykład: `Droga {polish_firstname_vocative}, mamy coś dla {polish_firstname_genitive}.` daje „Droga Kasiu, mamy coś dla Kasi.”
+Przykład: `Droga {polish_firstname_vocative}, mamy coś dla {polish_firstname_genitive}.` przy imieniu „kasia” daje „Droga Kasiu, mamy coś dla Kasi.”
 
 Gdy imienia brak albo zawiera cyfry lub inne znaki niebędące literami, token daje pusty ciąg. Wysyłka nigdy się nie przerywa. Przy pustym imieniu `Cześć {polish_firstname_vocative}!` da „Cześć !”, więc tokenów najlepiej używać w wysyłkach do segmentów z wypełnionym imieniem.
 
 ## Jak odmienia
 
 - **Płeć** rozpoznaje po końcówce. Imiona na `-a` są żeńskie, z wyjątkami męskimi (Kuba, Barnaba, Bonawentura, Kosma, Jarema, Zawisza…).
-- **Żeńskie na -a:** dopełniacz `-y` po twardych (Anny), `-i` po k, g, l (Moniki, Olgi, Oli), `-ii`/`-ji` dla `-ia`/`-ja` (Julii, Alicji, Mai). Celownik i miejscownik z obocznościami (Marcie, Magdzie, Barbarze, Monice, Oldze). Wołacz `-o` (Anno), a dla zdrobnień `-u` (Kasiu, Zosiu, Olu).
+- **Żeńskie na -a:** dopełniacz `-y` po twardych (Anny), `-i` po k, g, l (Moniki, Olgi, Oli), `-ii`/`-ji` dla `-ia`/`-ja` (Julii, Alicji), a po samogłosce `-i` (Maja → Mai). Celownik i miejscownik z obocznościami (Marcie, Magdzie, Barbarze, Monice, Oldze). Wołacz `-o` (Anno), a dla zdrobnień `-u` (Kasiu, Zosiu, Olu).
 - **Żeńskie bez -a** (Ines, Carmen, Naomi, Nicole) zostają nieodmienione.
 - **Męskie na spółgłoskę:** ruchome `e` (Marek → Marka, Paweł → Pawła, Kacper → Kacpra), `x` → `ks` (Alex → Aleksa), miękkie (Staś → Stasia). Wołacz `-e`/`-u` (Piotrze, Tomku).
 - **Męskie na -a** odmieniają się jak żeńskie (Kuby, Kubie, Kubę, Kubą, Kubo).
@@ -48,6 +48,8 @@ Klucze przypadków mogą być polskie (`dopelniacz`, `celownik`, `biernik`, `nar
 
 ## Instalacja
 
+Mautic 5 albo 6, PHP 8.1 lub nowszy:
+
 ```bash
 cd /ścieżka/do/mautica/plugins
 git clone https://github.com/ziemowit-gil/mautic-polish-declension.git MauticPolishDeclensionBundle
@@ -61,12 +63,11 @@ Na marketing.feer.org.pl (MyDevil s89) katalog `plugins` jest w `~/domains/marke
 ## Testy
 
 ```bash
-composer install
-vendor/bin/phpunit
+cd Tests && composer install && vendor/bin/phpunit
 ```
 
-Testy obejmują ponad 60 imion (wszystkie przypadki), rozpoznawanie płci, wielkość liter, imiona złożone, puste i błędne wartości oraz własne wyjątki.
+Testy nie potrzebują Mautica. Obejmują ponad 60 imion we wszystkich przypadkach, rozpoznawanie płci, wielkość liter, imiona złożone, puste i błędne wartości, własne wyjątki oraz podmianę tokenów w treści.
 
 ## Licencja
 
-GPL-3.0-or-later, Fundacja FEER.
+GPL-3.0-or-later. Autor: Ziemowit Gil <ziemowit.gil@gmail.com>.
