@@ -1,6 +1,8 @@
 # Odmiana imion dla Mautica 5 i 6
 
-Plugin dodaje tokeny, które wstawiają imię kontaktu (pole `firstname`) w wybranym przypadku. Działa w mailach (treść HTML, temat, wersja tekstowa) i na stronach docelowych. Cała odmiana odbywa się lokalnie w kodzie, bez zewnętrznych API.
+Mautic zna imię odbiorcy tylko w mianowniku. Wpiszesz w mailu „Cześć {contactfield=firstname}” i wyjdzie „Cześć Anna”, a po polsku mówimy „Cześć Anno”. Ten plugin dokłada tokeny, które podają imię w potrzebnym przypadku, więc w newsletterze może stać „Droga Kasiu”, „mamy coś dla Piotra” albo „porozmawiaj z Agnieszką”.
+
+Tokeny działają w treści maila, w temacie, w wersji tekstowej i na stronach docelowych. Imiona odmienia sam kod pluginu, więc nic nie wychodzi do zewnętrznych usług. Plugin powstał na potrzeby newslettera Fundacji FEER, ale przyda się każdemu, kto pisze z Mautica po polsku.
 
 ![Wynik tokenów dla przykładowych imion i przykładowy mail](docs/odmiana-tokeny.png)
 
