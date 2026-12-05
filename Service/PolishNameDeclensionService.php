@@ -103,10 +103,11 @@ final class PolishNameDeclensionService
     private array $exceptions = [];
 
     /**
-     * @param array<string, array<int|string, string>> $exceptions imię => formy (lista w kolejności LIST_ORDER albo przypadek => forma)
+     * @param array<string, array<int|string, string>>|null $exceptions imię => formy (lista w kolejności LIST_ORDER albo przypadek => forma)
      */
-    public function __construct(array $exceptions = [])
+    public function __construct(?array $exceptions = [])
     {
+        $exceptions ??= []; // Mautic podaje pusty parametr jako null
         foreach (self::BUILTIN as $name => $forms) {
             $this->exceptions[$name] = array_combine(self::LIST_ORDER, $forms);
         }
