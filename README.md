@@ -60,6 +60,10 @@ php bin/console mautic:plugins:reload
 
 Na marketing.feer.org.pl (MyDevil s89) katalog `plugins` jest w `~/domains/marketing.feer.org.pl/public_html`, a konsola to `~/mautic/bin/console`. Plugin pojawi się w Ustawienia → Pluginy jako „Odmiana imion (polska deklinacja)”. Nie wymaga konfiguracji.
 
+Instalacja na marketing.feer.org.pl (5.12.2026):
+
+![Instalacja: git clone, cache:clear, mautic:plugins:reload, mautic:feer:clear-cache](docs/instalacja.png)
+
 ## Testy
 
 ```bash
